@@ -34,6 +34,7 @@ func main() {
 	mux.HandleFunc("GET /health", handler.Health)
 	mux.HandleFunc("GET /users", handler.ListUsers)
 	mux.HandleFunc("POST /users", handler.CreateUser)
+	mux.HandleFunc("GET /users/enriched", handler.EnrichUsers)
 
 	srv := &http.Server{Addr: ":8080", Handler: middleware.Chain(mux, middleware.Trace, middleware.Trace2)}
 
